@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Infiniti IA Vault cifra y descifra documentos localmente en el navegador."
+    />
+    <meta name="theme-color" content="#101820" />
+    <title>Infiniti IA Vault</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101820'/%3E%3Cpath d='M20 30h24v20H20z' fill='%23f2c14e'/%3E%3Cpath d='M24 30v-7a8 8 0 0 1 16 0v7h-5v-7a3 3 0 0 0-6 0v7z' fill='%23f2c14e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="shell" aria-labelledby="app-title">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+              <rect x="5" y="10" width="14" height="10" rx="2" />
+              <path d="M12 14v2.5" />
+            </svg>
+          </span>
+          <div>
+            <h1 id="app-title">Infiniti IA Vault</h1>
+            <p>Motor local para documentos protegidos</p>
+          </div>
+        </div>
+        <div class="security-chip" title="El archivo no se sube a servidores">
+          <span aria-hidden="true"></span>
+          Offline-ready
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Herramienta de cifrado y descifrado">
+        <article class="panel panel-encrypt" aria-labelledby="encrypt-title">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v12" />
+                <path d="m7 8 5-5 5 5" />
+                <path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="encrypt-title">Cifrar documento</h2>
+              <p>PDF, DOC, TXT, HTML, imagenes y archivos binarios.</p>
+            </div>
+          </div>
+
+          <form id="encrypt-form" class="task-form">
+            <label class="dropzone" for="encrypt-file" id="encrypt-dropzone">
+              <input id="encrypt-file" name="encrypt-file" type="file" required />
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M12 18v-6" />
+                  <path d="m9 15 3 3 3-3" />
+                </svg>
+              </span>
+              <span class="dropzone-title" data-empty="Seleccionar documento">Seleccionar documento</span>
+              <span class="dropzone-meta">Maximo practico: memoria disponible del navegador</span>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Password</span>
+                <input
+                  id="encrypt-password"
+                  type="password"
+                  minlength="12"
+                  autocomplete="new-password"
+                  placeholder="Minimo 12 caracteres"
+                  required
+                />
+              </label>
+              <button
+                class="icon-button"
+                type="button"
+                data-toggle-password="encrypt-password"
+                aria-label="Mostrar u ocultar password"
+                title="Mostrar u ocultar password"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="meter" aria-hidden="true">
+              <span id="password-meter"></span>
+            </div>
+
+            <button class="primary-action" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M12 14v2.5" />
+              </svg>
+              Cifrar y descargar
+            </button>
+          </form>
+
+          <output id="encrypt-status" class="status" aria-live="polite"></output>
+        </article>
+
+        <article class="panel panel-decrypt" aria-labelledby="decrypt-title">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 10V7a5 5 0 0 1 9.5-2.2" />
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M12 14v2.5" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="decrypt-title">Descifrar documento</h2>
+              <p>Solo archivos generados por Infiniti IA Vault.</p>
+            </div>
+          </div>
+
+          <form id="decrypt-form" class="task-form">
+            <label class="dropzone" for="decrypt-file" id="decrypt-dropzone">
+              <input id="decrypt-file" name="decrypt-file" type="file" accept=".infiniti,.enc,application/octet-stream" required />
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M12 15V3" />
+                </svg>
+              </span>
+              <span class="dropzone-title" data-empty="Seleccionar archivo cifrado">Seleccionar archivo cifrado</span>
+              <span class="dropzone-meta">Extension sugerida: .infiniti</span>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Password</span>
+                <input
+                  id="decrypt-password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Password original"
+                  required
+                />
+              </label>
+              <button
+                class="icon-button"
+                type="button"
+                data-toggle-password="decrypt-password"
+                aria-label="Mostrar u ocultar password"
+                title="Mostrar u ocultar password"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <button class="secondary-action" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 9.5-2.2" />
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M12 14v2.5" />
+              </svg>
+              Descifrar y descargar
+            </button>
+          </form>
+
+          <output id="decrypt-status" class="status" aria-live="polite"></output>
+        </article>
+      </section>
+
+      <section class="trust-strip" aria-label="Detalles de seguridad">
+        <div>
+          <strong>AES-GCM 256</strong>
+          <span>Cifrado autenticado</span>
+        </div>
+        <div>
+          <strong>PBKDF2 SHA-256</strong>
+          <span>600,000 iteraciones</span>
+        </div>
+        <div>
+          <strong>0 servidores</strong>
+          <span>Proceso local</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
